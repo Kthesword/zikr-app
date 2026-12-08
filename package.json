@@ -35,5 +35,6 @@
     "submit:play": "eas submit -p android --latest",
     "update": "eas update --branch production --environment production"
   },
-  "private": true
+  "private": true,
+  "license": "MIT"
 }
