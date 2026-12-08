@@ -1,28 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zikr — Daily Azkar</title>
-<link rel="icon" href="icon.png">
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center;
-         font-family: system-ui, sans-serif; color: #fff;
-         background: linear-gradient(160deg, #0FA34A, #067A35 55%, #023D1B); }
-  img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
-  h1 { font-size: 3.5rem; letter-spacing: .08em; margin: 20px 0 4px; }
-  p { margin: 6px 0; opacity: .85; }
-  a { color: #B8FF5C; font-weight: 600; }
-  .ar { font-family: "Amiri", "Noto Naskh Arabic", serif; font-size: 1.3rem; }
-</style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zikr - Daily Adhkar Companion</title>
+<link rel="icon" href="icon.png" />
+<link rel="stylesheet" href="landing.css" />
 </head>
 <body>
-<main>
-  <img src="icon.png" alt="Zikr app icon">
-  <h1>ZIKR</h1>
-  <p class="ar" dir="rtl" lang="ar">أذكار الصلاة والصباح والمساء والنوم</p>
-  <p>Salat, morning, evening and sleep azkar with a tap counter.</p>
-  <p><a href="privacy-policy.html">Privacy policy</a> · <a href="https://github.com/Kthesword/zikr-app">Source code</a></p>
+<div class="bg-mesh"></div>
+
+<!-- Nav -->
+<nav class="glass-nav">
+  <div class="nav-brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="url(#ng)" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="url(#ng)"/><defs><linearGradient id="ng" x1="2" y1="2" x2="22" y2="22"><stop stop-color="#0FA34A"/><stop offset="1" stop-color="#B8FF5C"/></linearGradient></defs></svg>
+    Zikr
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#categories">Categories</a>
+    <a href="privacy-policy.html">Privacy</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<main class="container">
+  <section class="hero">
+    <div class="hero-badge">Expo · React Native · TypeScript</div>
+    <h1>Your Daily<br/><span class="gradient-text">Adhkar Companion</span></h1>
+    <p class="hero-sub">Beautiful, authentic supplications for every part of your day. Track your progress, switch between Arabic and English, and build a consistent dhikr habit.</p>
+    <div class="hero-tags">
+      <span class="tag green">After Salat</span>
+      <span class="tag amber">Morning</span>
+      <span class="tag pink">Evening</span>
+      <span class="tag blue">Before Sleep</span>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <h2 class="section-title">Features</h2>
+    <div class="feature-grid">
+      <div class="glass-card feature-card">
+        <div class="feature-icon green-bg">&#x1F4FF;</div>
+        <h3>Dhikr Counter</h3>
+        <p>Tap to count with haptic feedback. Auto-advances when you finish each dhikr.</p>
+      </div>
+      <div class="glass-card feature-card">
+        <div class="feature-icon amber-bg">&#x1F305;</div>
+        <h3>4 Categories</h3>
+        <p>Salat, Morning, Evening, and Sleep adhkar from authentic Sunnah sources.</p>
+      </div>
+      <div class="glass-card feature-card">
+        <div class="feature-icon pink-bg">&#x1F310;</div>
+        <h3>Arabic &amp; English</h3>
+        <p>Full bilingual support with RTL layout and beautiful Amiri font for Arabic.</p>
+      </div>
+      <div class="glass-card feature-card">
+        <div class="feature-icon blue-bg">&#x1F4CA;</div>
+        <h3>Progress Tracking</h3>
+        <p>Segmented progress bars per dhikr. Your counts persist across sessions.</p>
+      </div>
+      <div class="glass-card feature-card">
+        <div class="feature-icon cyan-bg">&#x1F4F1;</div>
+        <h3>Cross-Platform</h3>
+        <p>Built with Expo for iOS, Android, and Web. One codebase, every device.</p>
+      </div>
+      <div class="glass-card feature-card">
+        <div class="feature-icon purple-bg">&#x1F3A8;</div>
+        <h3>Themed UI</h3>
+        <p>Each category has its own color gradient and accent, making each moment unique.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories" class="section">
+    <h2 class="section-title">Categories</h2>
+    <div class="category-grid">
+      <div class="glass-card cat-card cat-salat">
+        <h3>After Salat</h3>
+        <p>Istighfar, Tasbih (33x), Tahmid (33x), Takbir (33x), Ayat al-Kursi, the three Quls, and more.</p>
+        <span class="cat-count">14 adhkar</span>
+      </div>
+      <div class="glass-card cat-card cat-morning">
+        <h3>Morning Adhkar</h3>
+        <p>Sayyid al-Istighfar, SubhanAllah wa bihamdihi (100x), and comprehensive morning protection duas.</p>
+        <span class="cat-count">17 adhkar</span>
+      </div>
+      <div class="glass-card cat-card cat-evening">
+        <h3>Evening Adhkar</h3>
+        <p>Evening versions plus A'udhu bi kalimatillah and additional evening supplications.</p>
+        <span class="cat-count">16 adhkar</span>
+      </div>
+      <div class="glass-card cat-card cat-sleep">
+        <h3>Before Sleep</h3>
+        <p>Last two ayat of Al-Baqarah, SubhanAllah (33x), Alhamdulillah (33x), Allahu Akbar (34x).</p>
+        <span class="cat-count">13 adhkar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech -->
+  <section class="section">
+    <h2 class="section-title">Built With</h2>
+    <div class="tech-row">
+      <span class="tech-tag">React Native</span>
+      <span class="tech-tag">Expo SDK</span>
+      <span class="tech-tag">TypeScript</span>
+      <span class="tech-tag">AsyncStorage</span>
+      <span class="tech-tag">Expo Haptics</span>
+      <span class="tech-tag">EAS Build</span>
+      <span class="tech-tag">Amiri Font</span>
+    </div>
+  </section>
 </main>
+
+<footer class="footer">
+  <p>Zikr App &mdash; Built with care for the Ummah</p>
+  <p><a href="https://github.com/Kthesword/zikr-app">GitHub</a> &middot; <a href="privacy-policy.html">Privacy Policy</a></p>
+</footer>
+
+<!-- Chat FAB -->
+<button class="chat-fab" onclick="toggleChat()" title="Chat with Zikr Assistant">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="#fff"/></svg>
+</button>
+
+<!-- Chat Window -->
+<div class="chat-window" id="chatWindow" style="display:none;">
+  <div class="chat-head">
+    <span>Zikr Assistant</span>
+    <button onclick="toggleChat()">&times;</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-suggestions" id="chatSuggestions"></div>
+  <div class="chat-foot">
+    <input id="chatInput" placeholder="Ask about dhikr..." onkeydown="if(event.key==='Enter')sendChat()" />
+    <button onclick="sendChat()">&#10148;</button>
+  </div>
+</div>
+
+<script src="chat.js"></script>
 </body>
 </html>
