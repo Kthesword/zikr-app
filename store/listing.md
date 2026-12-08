@@ -52,3 +52,6 @@ Zikr is a bold, distraction-free azkar companion.
 - App icon 512×512: `play-icon-512.png`
 - Feature graphic 1024×500: `feature-graphic-1024x500.png`
 - Phone screenshots: at least 2 required — take them on your phone (one per colour looks great)
+
+## Privacy policy URL
+https://kthesword.github.io/zikr-app/privacy-policy.html

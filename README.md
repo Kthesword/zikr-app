@@ -35,3 +35,14 @@ See [RELEASING.md](RELEASING.md) for sharing an APK, publishing to Google Play a
 ## Icon
 
 `scripts/make_icons.py` regenerates every icon in `assets/` (needs Python + Pillow): `python scripts/make_icons.py assets`.
+
+## Website & privacy
+
+- Home page: https://kthesword.github.io/zikr-app/
+- Privacy policy: https://kthesword.github.io/zikr-app/privacy-policy.html
+
+Both are served by GitHub Pages from `docs/` on `main`.
+
+## License
+
+[MIT](LICENSE)

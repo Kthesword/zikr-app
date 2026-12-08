@@ -36,7 +36,7 @@ The first build asks to generate an Android keystore — say **yes**; EAS stores
 ### 4. Google Play Console
 1. Create a developer account at play.google.com/console (one-time fee) and **Create app** → name *Zikr*, app, free.
 2. Fill **Store listing** from `store/listing.md`, upload `store/play-icon-512.png`, `store/feature-graphic-1024x500.png` and 2+ phone screenshots.
-3. **Privacy policy URL**: host `docs/privacy-policy.html` (e.g. GitHub Pages → Settings → Pages → `main` / `docs`) — replace `CONTACT_EMAIL` first.
+3. **Privacy policy URL**: `https://kthesword.github.io/zikr-app/privacy-policy.html` (GitHub Pages serves `docs/` from `main`; edit `docs/privacy-policy.html` and push to change it).
 4. Complete **App content**: Data safety, content rating, target audience, ads = no (answers in `store/listing.md`).
 5. Allow automatic submissions: create a Google Service Account key (JSON) with access to your app and upload it with
    `eas credentials -p android` → *Google Service Account* (production profile).
@@ -62,4 +62,4 @@ eas workflow:run .eas/workflows/deploy-to-production.yml
 ## Before the first upload — check
 - [ ] `android.package` in `app.json` (`com.zikrapp.azkar`) is what you want. **It can never change after the first upload.**
 - [ ] The Arabic texts in `src/data/azkar.ts` were reviewed.
-- [ ] `CONTACT_EMAIL` in `docs/privacy-policy.html` is replaced.
+- [x] Privacy policy is live at https://kthesword.github.io/zikr-app/privacy-policy.html with a contact email.
