@@ -279,8 +279,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 14,
+    paddingHorizontal: 8,
     paddingTop: 8,
   },
-  navBtn: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', marginBottom: 24 },
+  navBtn: { width: 56, flexShrink: 1, minWidth: 30, height: 56, alignItems: 'center', justifyContent: 'center', marginBottom: 24 },
 });

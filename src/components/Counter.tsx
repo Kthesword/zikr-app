@@ -68,7 +68,8 @@ export function Counter({ value, target, accent, t, rtl, onPress, onLongPress }:
 }
 
 const styles = StyleSheet.create({
-  wrap: { alignItems: 'center' },
+  // Fixed to the circle's width so the longer hint can't push the nav arrows off screen.
+  wrap: { width: SIZE, alignItems: 'center' },
   circle: {
     width: SIZE,
     height: SIZE,
@@ -90,5 +91,5 @@ const styles = StyleSheet.create({
   target: { fontSize: 12, fontWeight: '900', color: 'rgba(255,255,255,0.85)', letterSpacing: 2, marginTop: -6 },
   targetAr: { fontFamily: fonts.arabicBold, fontWeight: 'normal', fontSize: 15, letterSpacing: 0, marginTop: -10 },
   hintAr: { fontFamily: fonts.arabicBold, fontWeight: 'normal', fontSize: 13, letterSpacing: 0 },
-  hint: { marginTop: 12, fontSize: 10, fontWeight: '800', color: 'rgba(255,255,255,0.55)', letterSpacing: 2 },
+  hint: { width: SIZE + 72, textAlign: 'center', marginTop: 12, fontSize: 10, fontWeight: '800', color: 'rgba(255,255,255,0.55)', letterSpacing: 2 },
 });
