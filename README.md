@@ -13,6 +13,7 @@ A bold, full-bleed azkar app built with Expo — no cards, no frames, just colou
 - One dhikr per page: swipe, tap the segment bar to jump, or use the arrows.
 - Big counter: tap to count (with haptics), hold to reset. Finishing a dhikr auto-advances.
 - Progress is saved on the device and resets every day. Opens on a sensible category for the time of day.
+- Settings (gear in the sidebar): text sizes for the azkar and for the notes, bold azkar, show or hide the meaning and source, vibration, auto-advance, language, and reset all counts.
 - Interface language: English or Arabic (button above the star in the sidebar). Arabic mirrors the layout to right-to-left. The azkar themselves always stay in Arabic.
 
 ## Run in Expo Go

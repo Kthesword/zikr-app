@@ -12,6 +12,7 @@ Zikr is a bold, distraction-free azkar companion.
 • Four collections — After Salat, Morning, Evening and Sleep azkar, each with its own colour.
 • One dhikr per screen in large, clear Arabic, with its count and hadith source.
 • Big tap counter with gentle vibration; it moves on to the next dhikr when you finish.
+• Adjustable text sizes, bold azkar and other settings.
 • Daily progress that resets each day.
 • English or Arabic interface — the azkar always stay in Arabic.
 • No accounts, no ads, no tracking. Works offline.
@@ -29,6 +30,7 @@ Zikr is a bold, distraction-free azkar companion.
 
 • أربع مجموعات: أذكار بعد الصلاة، الصباح، المساء، والنوم — لكل منها لونها.
 • ذكر واحد في كل شاشة بخط عربي كبير وواضح، مع عدد المرات ومصدر الحديث.
+• أحجام خط قابلة للتعديل وخط عريض للأذكار وإعدادات أخرى.
 • عدّاد كبير مع اهتزاز خفيف، وينتقل تلقائياً إلى الذكر التالي.
 • تقدّم يومي يُعاد كل يوم.
 • واجهة بالعربية أو الإنجليزية، والأذكار دائماً بالعربية.
