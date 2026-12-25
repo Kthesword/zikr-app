@@ -20,9 +20,10 @@ type Props = {
   lang: Lang;
   t: Strings;
   onToggleLang: () => void;
+  onSettings: () => void;
 };
 
-export function Sidebar({ open, active, progress, onToggle, onSelect, lang, t, onToggleLang }: Props) {
+export function Sidebar({ open, active, progress, onToggle, onSelect, lang, t, onToggleLang, onSettings }: Props) {
   const insets = useSafeAreaInsets();
   const anim = useRef(new Animated.Value(open ? 1 : 0)).current;
   const rtl = lang === 'ar';
@@ -112,6 +113,27 @@ export function Sidebar({ open, active, progress, onToggle, onSelect, lang, t, o
             );
           })}
         </View>
+
+        <Pressable
+          onPress={onSettings}
+          accessibilityRole="button"
+          accessibilityLabel={t.settings.title}
+          style={({ pressed }) => [row, styles.settingsBtn, pressed && { opacity: 0.7 }]}
+        >
+          <View style={styles.langBadge}>
+            <MaterialCommunityIcons name="cog" size={28} color="#fff" />
+          </View>
+          <Animated.Text
+            style={[
+              rtl ? styles.langLabelAr : styles.settingsLabel,
+              rtl ? { marginRight: 16 } : { marginLeft: 16 },
+              { opacity: labelOpacity },
+            ]}
+            numberOfLines={1}
+          >
+            {t.settings.title}
+          </Animated.Text>
+        </Pressable>
 
         {/* Interface language — the azkar always stay in Arabic */}
         <Pressable
@@ -211,6 +233,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  settingsBtn: { alignSelf: 'stretch', marginBottom: 10 },
+  settingsLabel: { fontFamily: fonts.display, fontSize: 26, color: '#fff', letterSpacing: 1 },
   langBadgeEn: { fontFamily: fonts.display, fontSize: 24, color: '#fff', letterSpacing: 1 },
   langBadgeAr: { fontFamily: fonts.arabicBold, fontSize: 24, color: '#fff', lineHeight: 40 },
   langLabelAr: { fontFamily: fonts.arabicBold, fontSize: 20, color: '#fff' },

@@ -22,25 +22,29 @@ import { Background } from './src/components/Background';
 import { Sidebar, RAIL_WIDTH } from './src/components/Sidebar';
 import { DhikrPage } from './src/components/DhikrPage';
 import { Counter } from './src/components/Counter';
+import { SettingsScreen } from './src/components/SettingsScreen';
+import { useSettings } from './src/hooks/useSettings';
 import { useProgress } from './src/hooks/useProgress';
 import { fonts } from './src/theme';
 import { useLanguage } from './src/i18n';
 
-const haptic = (fn: () => Promise<void>) => {
-  if (Platform.OS !== 'web') fn().catch(() => {});
-};
-
 function ZikrScreen() {
   const insets = useSafeAreaInsets();
-  const { ready, counts, category: catId, setCategory, increment, reset, resetCategory, progress } = useProgress();
+  const { ready, counts, category: catId, setCategory, increment, reset, resetCategory, resetAll, progress } = useProgress();
   const { lang, setLang, t, rtl } = useLanguage();
+  const { ready: settingsReady, settings, update: updateSettings } = useSettings();
   const category = getCategory(catId);
   const items = category.items;
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [pageWidth, setPageWidth] = useState(0);
   const [index, setIndex] = useState(0);
   const listRef = useRef<FlatList<Dhikr>>(null);
+
+  const haptic = (fn: () => Promise<void>) => {
+    if (settings.vibration && Platform.OS !== 'web') fn().catch(() => {});
+  };
 
   // Open each category on its first unfinished dhikr.
   const firstOpen = useMemo(() => {
@@ -79,7 +83,7 @@ function ZikrScreen() {
     increment(current.id, current.count);
     if (next >= current.count) {
       haptic(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success));
-      setTimeout(() => goTo(index + 1), 450);
+      if (settings.autoAdvance) setTimeout(() => goTo(index + 1), 450);
     } else {
       haptic(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
     }
@@ -93,7 +97,7 @@ function ZikrScreen() {
 
   const p = progress[catId];
 
-  if (!ready) {
+  if (!ready || !settingsReady) {
     return <View style={styles.fill} />;
   }
 
@@ -178,6 +182,7 @@ function ZikrScreen() {
                   total={items.length}
                   t={t}
                   rtl={rtl}
+                  settings={settings}
                 />
               )}
             />
@@ -229,6 +234,30 @@ function ZikrScreen() {
           setLang(lang === 'ar' ? 'en' : 'ar');
           haptic(() => Haptics.selectionAsync());
         }}
+        onSettings={() => {
+          setSidebarOpen(false);
+          setSettingsOpen(true);
+        }}
+      />
+
+      <SettingsScreen
+        visible={settingsOpen}
+        category={category}
+        settings={settings}
+        onChange={(patch) => {
+          updateSettings(patch);
+          // Turning vibration on buzzes once, so the change can be felt.
+          if (patch.vibration && Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
+          else if (patch.vibration !== false) haptic(() => Haptics.selectionAsync());
+        }}
+        lang={lang}
+        onLang={setLang}
+        t={t}
+        onResetAll={() => {
+          resetAll();
+          goTo(0);
+        }}
+        onClose={() => setSettingsOpen(false)}
       />
     </View>
   );
