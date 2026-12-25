@@ -52,6 +52,8 @@ export function useProgress() {
     });
   }, []);
 
+  const resetAll = useCallback(() => setCounts({}), []);
+
   const progress = Object.fromEntries(
     CATEGORIES.map((c) => [
       c.id,
@@ -59,5 +61,5 @@ export function useProgress() {
     ]),
   ) as Record<CategoryId, { done: number; total: number }>;
 
-  return { ready, counts, category, setCategory, increment, reset, resetCategory, progress };
+  return { ready, counts, category, setCategory, increment, reset, resetCategory, resetAll, progress };
 }
